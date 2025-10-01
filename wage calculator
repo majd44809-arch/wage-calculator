@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة دالة الأجور</title>
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      background: linear-gradient(to bottom right, #4facfe, #00f2fe);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      padding: 25px;
+      width: 350px;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+    h1 {
+      color: #333;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      text-align: right;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #444;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      text-align: center;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      background: #4facfe;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #00c6ff;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: #333;
+      padding: 10px;
+      background: #f4f9ff;
+      border-radius: 12px;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 حاسبة دالة الأجور</h1>
+
+    <label>سنوات التعليم (S)</label>
+    <input type="number" id="schooling" value="16">
+
+    <label>سنوات الخبرة (X)</label>
+    <input type="number" id="experience" value="10">
+
+    <label>β0 (الثابت)</label>
+    <input type="number" id="b0" value="2">
+
+    <label>β1 (معامل التعليم)</label>
+    <input type="number" id="b1" value="0.08">
+
+    <label>β2 (معامل الخبرة)</label>
+    <input type="number" id="b2" value="0.05">
+
+    <label>β3 (معامل مربع الخبرة)</label>
+    <input type="number" id="b3" value="-0.001">
+
+    <button onclick="calculate()">احسب الأجر 💰</button>
+
+    <div id="output" class="result">أدخل القيم واضغط على الزر</div>
+  </div>
+
+  <script>
+    function calculate() {
+      let S = parseFloat(document.getElementById("schooling").value);
+      let X = parseFloat(document.getElementById("experience").value);
+      let b0 = parseFloat(document.getElementById("b0").value);
+      let b1 = parseFloat(document.getElementById("b1").value);
+      let b2 = parseFloat(document.getElementById("b2").value);
+      let b3 = parseFloat(document.getElementById("b3").value);
+
+      let lnW = b0 + b1*S + b2*X + b3*(X*X);
+      let W = Math.exp(lnW);
+
+      document.getElementById("output").innerHTML = 
+        `📌 قيمة ln(W) = ${lnW.toFixed(2)} <br> 💰 الأجر المتوقع W = ${W.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
